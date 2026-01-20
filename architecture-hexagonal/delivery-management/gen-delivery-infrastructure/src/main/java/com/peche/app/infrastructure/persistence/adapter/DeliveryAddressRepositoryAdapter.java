@@ -10,18 +10,15 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Adaptador de persistencia para DeliveryAddress
- * Implementa el patrón Adapter de la arquitectura hexagonal
- */
 @Component
 public class DeliveryAddressRepositoryAdapter implements DeliveryAddressRepositoryPort {
 
     private final DeliveryAddressJpaRepository jpaRepository;
     private final DeliveryAddressMapper mapper;
 
-    public DeliveryAddressRepositoryAdapter(DeliveryAddressJpaRepository jpaRepository,
-                                           DeliveryAddressMapper mapper) {
+    public DeliveryAddressRepositoryAdapter(
+            DeliveryAddressJpaRepository jpaRepository,
+            DeliveryAddressMapper mapper) {
         this.jpaRepository = jpaRepository;
         this.mapper = mapper;
     }

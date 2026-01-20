@@ -3,10 +3,12 @@ package com.peche.app.infrastructure.persistence.mapper;
 import com.peche.app.domain.entities.OrderItem;
 import com.peche.app.infrastructure.persistence.entity.OrderItemEntity;
 import org.mapstruct.*;
+import org.springframework.beans.factory.annotation.Qualifier;
 
 import java.util.List;
 
-@Mapper(componentModel = "spring", uses = {ProductMapper.class})
+@Mapper(componentModel = "spring", uses = {ProductIMapper.class})
+@Qualifier("orderItemPersistenceMapper")
 public interface OrderItemMapper {
 
     /**

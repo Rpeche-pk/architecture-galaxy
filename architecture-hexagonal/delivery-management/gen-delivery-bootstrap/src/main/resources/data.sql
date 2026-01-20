@@ -58,7 +58,7 @@ INSERT INTO orders (customer_id, delivery_address_id, status, total_amount, deli
 (2, 2, 'CONFIRMED', 95.70, 5.00, 'EFECTIVO', CURRENT_TIMESTAMP - INTERVAL '1 hour', CURRENT_TIMESTAMP - INTERVAL '1 hour'),
 
 -- Pedido 3: Carlos Rodríguez
-(3, 3, 'IN_PREPARATION', 53.30, 5.00, 'TARJETA', CURRENT_TIMESTAMP - INTERVAL '30 minutes', CURRENT_TIMESTAMP - INTERVAL '30 minutes'),
+(3, 3, 'CONFIRMED', 53.30, 5.00, 'TARJETA', CURRENT_TIMESTAMP - INTERVAL '30 minutes', CURRENT_TIMESTAMP - INTERVAL '30 minutes'),
 
 -- Pedido 4: Ana Martínez
 (4, 4, 'IN_DELIVERY', 115.60, 5.00, 'TRANSFERENCIA', CURRENT_TIMESTAMP - INTERVAL '3 hours', CURRENT_TIMESTAMP - INTERVAL '3 hours'),

@@ -3,7 +3,7 @@ package com.peche.app.infrastructure.persistence.adapter;
 import com.peche.app.application.port.output.ProductRepositoryPort;
 import com.peche.app.domain.entities.Product;
 import com.peche.app.infrastructure.persistence.entity.ProductEntity;
-import com.peche.app.infrastructure.persistence.mapper.ProductMapper;
+import com.peche.app.infrastructure.persistence.mapper.ProductIMapper;
 import com.peche.app.infrastructure.persistence.repository.ProductJpaRepository;
 import org.springframework.stereotype.Component;
 
@@ -11,17 +11,15 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Adaptador de persistencia para Product
- * Implementa el patrón Adapter de la arquitectura hexagonal
- */
 @Component
 public class ProductRepositoryAdapter implements ProductRepositoryPort {
 
     private final ProductJpaRepository jpaRepository;
-    private final ProductMapper mapper;
+    private final ProductIMapper mapper;
 
-    public ProductRepositoryAdapter(ProductJpaRepository jpaRepository, ProductMapper mapper) {
+    public ProductRepositoryAdapter(
+            ProductJpaRepository jpaRepository,
+            ProductIMapper mapper) {
         this.jpaRepository = jpaRepository;
         this.mapper = mapper;
     }

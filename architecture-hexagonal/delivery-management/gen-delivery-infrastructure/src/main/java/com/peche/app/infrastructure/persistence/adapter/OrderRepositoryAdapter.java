@@ -1,9 +1,9 @@
 package com.peche.app.infrastructure.persistence.adapter;
 
-import com.peche.app.application.port.input.OrderUseCase;
+import com.peche.app.application.port.output.OrderRepositoryPort;
 import com.peche.app.domain.entities.Order;
 import com.peche.app.infrastructure.persistence.entity.OrderEntity;
-import com.peche.app.infrastructure.persistence.mapper.OrderMapper;
+import com.peche.app.infrastructure.persistence.mapper.OrderIMapper;
 import com.peche.app.infrastructure.persistence.repository.OrderJpaRepository;
 import org.springframework.stereotype.Component;
 
@@ -11,17 +11,16 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Adaptador de persistencia para Order
- * Implementa el patrón Adapter de la arquitectura hexagonal
- */
+
 @Component
-public class OrderRepositoryAdapter implements OrderUseCase {
+public class OrderRepositoryAdapter implements OrderRepositoryPort {
 
     private final OrderJpaRepository jpaRepository;
-    private final OrderMapper mapper;
+    private final OrderIMapper mapper;
 
-    public OrderRepositoryAdapter(OrderJpaRepository jpaRepository, OrderMapper mapper) {
+    public OrderRepositoryAdapter(
+            OrderJpaRepository jpaRepository,
+            OrderIMapper mapper) {
         this.jpaRepository = jpaRepository;
         this.mapper = mapper;
     }
@@ -30,7 +29,7 @@ public class OrderRepositoryAdapter implements OrderUseCase {
      * Guarda o actualiza una orden
      */
     @Override
-    public Order createOrder(Order order) {
+    public Order save(Order order) {
         OrderEntity entity = mapper.toEntity(order);
         OrderEntity saved = jpaRepository.save(entity);
         return mapper.toDomain(saved);
@@ -40,7 +39,7 @@ public class OrderRepositoryAdapter implements OrderUseCase {
      * Busca una orden por ID
      */
     @Override
-    public Optional<Order> findOrderById(Long id) {
+    public Optional<Order> findById(Long id) {
         return jpaRepository.findById(id)
                 .map(mapper::toDomain);
     }
@@ -49,7 +48,7 @@ public class OrderRepositoryAdapter implements OrderUseCase {
      * Busca todas las órdenes
      */
     @Override
-    public List<Order> getAllOrders() {
+    public List<Order> findAll() {
         List<OrderEntity> entities = jpaRepository.findAll();
         return mapper.toDomainList(entities);
     }
@@ -58,7 +57,7 @@ public class OrderRepositoryAdapter implements OrderUseCase {
      * Busca órdenes por cliente
      */
     @Override
-    public List<Order> getOrdersByCustomer(Long customerId) {
+    public List<Order> findByCustomerId(Long customerId) {
         List<OrderEntity> entities = jpaRepository.findByCustomerId(customerId);
         return mapper.toDomainList(entities);
     }
@@ -67,7 +66,7 @@ public class OrderRepositoryAdapter implements OrderUseCase {
      * Busca órdenes por estado
      */
     @Override
-    public List<Order> getOrdersByStatus(Order.OrderStatus status) {
+    public List<Order> findByStatus(Order.OrderStatus status) {
         OrderEntity.OrderStatus entityStatus = OrderEntity.OrderStatus.valueOf(status.name());
         List<OrderEntity> entities = jpaRepository.findByStatus(entityStatus);
         return mapper.toDomainList(entities);
@@ -77,34 +76,25 @@ public class OrderRepositoryAdapter implements OrderUseCase {
      * Busca órdenes en un rango de fechas
      */
     @Override
-    public List<Order> getOrdersByDateRange(LocalDateTime startDate, LocalDateTime endDate) {
+    public List<Order> findByDateRange(LocalDateTime startDate, LocalDateTime endDate) {
         List<OrderEntity> entities = jpaRepository.findByOrderDateBetween(startDate, endDate);
         return mapper.toDomainList(entities);
     }
 
+    /**
+     * Elimina una orden por ID
+     */
     @Override
-    public Order updateOrder(Long id, Order order) {
-        return null;
+    public void deleteById(Long id) {
+        jpaRepository.deleteById(id);
     }
 
+    /**
+     * Cuenta las órdenes de un cliente
+     */
     @Override
-    public Order updateOrderStatus(Long id, Order.OrderStatus status) {
-        return null;
-    }
-
-    @Override
-    public void cancelOrder(Long id) {
-
-    }
-
-    @Override
-    public void deleteOrder(Long id) {
-
-    }
-
-    @Override
-    public Order calculateOrderTotal(Order order) {
-        return null;
+    public long countByCustomerId(Long customerId) {
+        return jpaRepository.countByCustomerId(customerId);
     }
 }
 

@@ -6,10 +6,6 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Puerto de entrada para casos de uso relacionados con Product
- * Define las operaciones que puede realizar el sistema sobre productos
- */
 public interface ProductUseCase {
 
     /**

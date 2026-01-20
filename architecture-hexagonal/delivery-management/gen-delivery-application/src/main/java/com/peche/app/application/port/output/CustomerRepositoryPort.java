@@ -5,11 +5,6 @@ import com.peche.app.domain.entities.Customer;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Puerto de salida para operaciones de persistencia de Customer
- * Define el contrato que debe cumplir cualquier adaptador de persistencia
- * Permite que la lógica de aplicación sea independiente de la tecnología de persistencia
- */
 public interface CustomerRepositoryPort {
 
     /**

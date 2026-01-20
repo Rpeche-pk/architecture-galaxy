@@ -9,11 +9,6 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Servicio de aplicación para la gestión de productos
- * Implementa los casos de uso definidos en ProductUseCase
- * Sin anotaciones - configuración manual con @Bean
- */
 public class ProductService implements ProductUseCase {
 
     private final ProductRepositoryPort productRepository;
@@ -33,15 +28,13 @@ public class ProductService implements ProductUseCase {
 
     @Override
     public Product updateProduct(Long id, Product product) {
-        // Verificar que el producto existe
+
         Product existingProduct = productRepository.findById(id)
                 .orElseThrow(() -> new InvalidProductException("Producto no encontrado con ID: " + id));
 
-        // Actualizar campos
         existingProduct.updateInfo(product.getName(), product.getDescription(),
                 product.getPrice(), product.getCategory());
 
-        // Validar y guardar
         existingProduct.validate();
         return productRepository.save(existingProduct);
     }

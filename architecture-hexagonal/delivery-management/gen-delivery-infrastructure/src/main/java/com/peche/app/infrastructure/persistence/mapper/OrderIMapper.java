@@ -6,8 +6,8 @@ import org.mapstruct.*;
 
 import java.util.List;
 
-@Mapper(componentModel = "spring", uses = {CustomerMapper.class, DeliveryAddressMapper.class, OrderItemMapper.class})
-public interface OrderMapper {
+@Mapper(componentModel = "spring", uses = {CustomerIMapper.class, DeliveryAddressMapper.class, OrderItemMapper.class})
+public interface OrderIMapper {
 
     /**
      * Convierte de entidad JPA a entidad de dominio

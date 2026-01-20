@@ -3,7 +3,7 @@ package com.peche.app.infrastructure.persistence.adapter;
 import com.peche.app.application.port.output.CustomerRepositoryPort;
 import com.peche.app.domain.entities.Customer;
 import com.peche.app.infrastructure.persistence.entity.CustomerEntity;
-import com.peche.app.infrastructure.persistence.mapper.CustomerMapper;
+import com.peche.app.infrastructure.persistence.mapper.CustomerIMapper;
 import com.peche.app.infrastructure.persistence.repository.CustomerJpaRepository;
 import org.springframework.stereotype.Component;
 
@@ -14,9 +14,11 @@ import java.util.Optional;
 public class CustomerRepositoryAdapter implements CustomerRepositoryPort {
 
     private final CustomerJpaRepository jpaRepository;
-    private final CustomerMapper mapper;
+    private final CustomerIMapper mapper;
 
-    public CustomerRepositoryAdapter(CustomerJpaRepository jpaRepository, CustomerMapper mapper) {
+    public CustomerRepositoryAdapter(
+            CustomerJpaRepository jpaRepository,
+            CustomerIMapper mapper) {
         this.jpaRepository = jpaRepository;
         this.mapper = mapper;
     }

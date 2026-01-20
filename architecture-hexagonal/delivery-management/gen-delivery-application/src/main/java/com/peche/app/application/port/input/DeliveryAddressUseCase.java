@@ -5,10 +5,6 @@ import com.peche.app.domain.entities.DeliveryAddress;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Puerto de entrada para casos de uso relacionados con DeliveryAddress
- * Define las operaciones que puede realizar el sistema sobre direcciones de entrega
- */
 public interface DeliveryAddressUseCase {
 
     /**

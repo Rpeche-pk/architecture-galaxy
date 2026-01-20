@@ -30,10 +30,10 @@ public class DeliveryAddressEntity {
     @Column(length = 500)
     private String reference;
 
-    @Column(precision = 10, scale = 8)
+    @Column
     private Double latitude;
 
-    @Column(precision = 11, scale = 8)
+    @Column
     private Double longitude;
 
     @Column(name = "created_at", nullable = false, updatable = false)

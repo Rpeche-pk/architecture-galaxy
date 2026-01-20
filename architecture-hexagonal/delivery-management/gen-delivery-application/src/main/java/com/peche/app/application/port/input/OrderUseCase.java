@@ -6,10 +6,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Puerto de entrada para casos de uso relacionados con Order
- * Define las operaciones que puede realizar el sistema sobre pedidos
- */
 public interface OrderUseCase {
 
     /**

@@ -5,10 +5,6 @@ import com.peche.app.domain.entities.Customer;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Puerto de entrada para casos de uso relacionados con Customer
- * Define las operaciones que puede realizar el sistema sobre clientes
- */
 public interface CustomerUseCase {
 
     /**

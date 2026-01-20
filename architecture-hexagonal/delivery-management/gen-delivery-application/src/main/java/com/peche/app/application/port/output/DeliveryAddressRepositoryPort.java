@@ -5,10 +5,6 @@ import com.peche.app.domain.entities.DeliveryAddress;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Puerto de salida para operaciones de persistencia de DeliveryAddress
- * Define el contrato que debe cumplir cualquier adaptador de persistencia
- */
 public interface DeliveryAddressRepositoryPort {
 
     /**
